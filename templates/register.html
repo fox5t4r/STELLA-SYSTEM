@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Register - STELLA System{% endblock %}
+
+{% block content %}
+<style>
+    .auth-card {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 4px 25px rgba(0,0,0,0.05);
+        padding: 40px 40px;
+        border: 1px solid #eee;
+        margin-top: 30px;
+        max-width: 480px; 
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .auth-header {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+    .auth-header h3 {
+        font-weight: 700;
+        color: #2c3e50;
+        margin-bottom: 10px;
+        font-size: 26px;
+    }
+    .form-control-lg {
+        height: 48px;
+        font-size: 15px;
+        border-radius: 6px;
+    }
+    .btn-block-lg {
+        padding: 12px;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 6px;
+        margin-top: 10px;
+    }
+    .form-group label {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+    .help-block-sm {
+        font-size: 12px;
+        color: #999;
+        margin-top: 6px;
+        margin-bottom: 0;
+    }
+</style>
+
+<div class="row">
+    <div class="col-md-6 col-md-offset-3">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h3>Create Account</h3>
+                <p class="text-muted">Join us to share your feedback</p>
+            </div>
+            
+            <form method="POST" action="{{ url_for('register') }}">
+                <div class="form-group">
+                    <label for="username" class="text-muted">USERNAME</label>
+                    <input type="text" class="form-control form-control-lg" id="username" name="username"
+                           minlength="3" maxlength="20" required placeholder="Choose a username">
+                    <p class="help-block-sm">3-20 characters long</p>
+                </div>
+                <div class="form-group">
+                    <label for="password" class="text-muted">PASSWORD</label>
+                    <input type="password" class="form-control form-control-lg" id="password" name="password"
+                           minlength="4" required placeholder="Choose a password">
+                    <p class="help-block-sm">At least 4 characters</p>
+                </div>
+                
+                <div style="margin-top: 30px;">
+                    <button type="submit" class="btn btn-primary btn-block btn-block-lg">Register</button>
+                </div>
+                
+                <div class="text-center" style="margin-top: 25px;">
+                    <span class="text-muted">Already have an account?</span> 
+                    <a href="{{ url_for('login') }}" style="font-weight: 600;">Login here</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

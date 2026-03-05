@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "52320:5500"
+    environment:
+      - FLAG=SF{0ne_G1ant_leap_for_MAnKiND}
+    mem_limit: 8G
+    restart: unless-stopped

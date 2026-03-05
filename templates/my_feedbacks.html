@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block title %}My Feedbacks - STELLA System{% endblock %}
+
+{% block content %}
+<style>
+    .page-header-custom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        border-bottom: 1px solid #e0e0e0;
+        padding-bottom: 15px;
+    }
+    .page-title {
+        font-size: 24px;
+        font-weight: 700;
+        color: #2c3e50;
+        margin: 0;
+    }
+
+    .feedback-card {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+        border: 1px solid #eee;
+        margin-bottom: 20px;
+        transition: box-shadow 0.2s;
+    }
+    .feedback-card:hover {
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+    .card-header {
+        padding: 20px 25px;
+        border-bottom: 1px solid #f9f9f9;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .card-title {
+        font-size: 18px;
+        font-weight: 600;
+        color: #333;
+        margin: 0;
+    }
+    .card-date {
+        font-size: 13px;
+        color: #999;
+    }
+    
+    .card-body {
+        padding: 25px;
+        color: #555;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+    .feedback-content {
+        white-space: pre-wrap;     
+        word-wrap: break-word;      
+        overflow-wrap: break-word;   
+        word-break: break-all;       
+    }
+
+    .card-footer {
+        padding: 15px 25px;
+        background-color: #fcfcfc;
+        border-top: 1px solid #eee;
+        border-radius: 0 0 12px 12px;
+    }
+
+    /* Buttons */
+    .btn-outline-danger {
+        color: #e74c3c;
+        background-color: transparent;
+        border: 1px solid #e74c3c;
+        transition: all 0.2s;
+    }
+    .btn-outline-danger:hover {
+        background-color: #e74c3c;
+        color: #fff;
+    }
+    
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        background: #fff;
+        border-radius: 12px;
+        border: 1px dashed #ddd;
+    }
+</style>
+
+<div class="row">
+    <div class="col-md-10 col-md-offset-1">
+        
+        <div class="page-header-custom">
+            <h2 class="page-title">My Feedbacks</h2>
+            <a href="{{ url_for('feedback') }}" class="btn btn-primary">
+                <span class="glyphicon glyphicon-plus"></span> New Feedback
+            </a>
+        </div>
+
+        {% if feedbacks %}
+            {% for fb in feedbacks %}
+            <div class="feedback-card">
+                <div class="card-header">
+                    <h3 class="card-title">{{ fb.title }}</h3>
+                    <span class="card-date">
+                        <span class="glyphicon glyphicon-time"></span> {{ fb.created_at }}
+                    </span>
+                </div>
+                <div class="card-body feedback-content">{{ fb.content }}</div>
+                
+                <div class="card-footer">
+                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                        <small class="text-muted">
+                            Need review? Report this to admin.
+                        </small>
+                        <form action="{{ url_for('report_feedback', feedback_id=fb.id) }}" method="POST" style="margin: 0;">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">
+                                <span class="glyphicon glyphicon-flag"></span> Report to Admin
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-state">
+                <span class="glyphicon glyphicon-inbox" style="font-size: 40px; color: #ccc; margin-bottom: 20px;"></span>
+                <p style="font-size: 16px; color: #777;">You haven't submitted any feedback yet.</p>
+                <a href="{{ url_for('feedback') }}" class="btn btn-primary btn-lg" style="margin-top: 10px;">
+                    Write Your First Feedback
+                </a>
+            </div>
+        {% endif %}
+
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Review Feedback - Admin{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-10 col-md-offset-1">
+        <div class="panel panel-danger">
+            <div class="panel-heading">
+                <h3 class="panel-title">Admin Review - Feedback #{{ feedback.id }}</h3>
+            </div>
+            <div class="panel-body">
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <strong>{{ feedback.title }}</strong>
+                        <span class="label label-info">by {{ feedback.username }}</span>
+                        <span class="text-muted pull-right">{{ feedback.created_at }}</span>
+                    </div>
+                    <div class="panel-body feedback-content">{{ feedback.content | safe }}</div>
+                </div>
+                <a href="{{ url_for('index') }}" class="btn btn-default">Back to Home</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

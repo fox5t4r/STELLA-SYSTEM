@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block title %}Home - STELLA System{% endblock %}
+
+{% block content %}
+<style>
+    .hero-section {
+        background-color: #ffffff;
+        border-radius: 15px;
+        padding: 60px 40px;
+        text-align: center;
+        margin-bottom: 50px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); 
+        border: 1px solid #eee;
+    }
+    .hero-section h1 {
+        font-weight: 800;
+        color: #2c3e50;
+        margin-bottom: 20px;
+        letter-spacing: -1px;
+    }
+    .hero-section p {
+        font-size: 18px;
+        color: #666;
+        margin-bottom: 30px;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    .feature-card {
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 30px 20px;
+        text-align: center;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border: 1px solid #eee;
+        height: 100%; 
+    }
+
+    .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        border-color: transparent;
+    }
+    .feature-icon {
+        font-size: 40px;
+        color: #3498db; 
+        margin-bottom: 20px;
+        display: inline-block;
+    }
+    .feature-title {
+        font-weight: 700;
+        font-size: 18px;
+        margin-bottom: 15px;
+        color: #333;
+    }
+    .feature-desc {
+        color: #777;
+        font-size: 14px;
+    }
+
+    .btn-hero {
+        padding: 12px 35px;
+        font-size: 16px;
+        border-radius: 30px; 
+        font-weight: 600;
+        box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        transition: all 0.2s;
+    }
+    .btn-hero:hover {
+        transform: scale(1.05);
+        box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+    }
+    .btn-outline {
+        background: transparent;
+        border: 2px solid #ddd;
+        color: #555;
+        box-shadow: none;
+    }
+    .btn-outline:hover {
+        border-color: #3498db;
+        color: #3498db;
+        background: #fff;
+    }
+</style>
+
+<div class="hero-section">
+    <h1>Customer Feedback System</h1>
+    <p>We verify and value your feedback! Share your thoughts transparently and help us create a better service for everyone.</p>
+    
+    {% if session.user_id %}
+        <p><a class="btn btn-primary btn-hero" href="{{ url_for('feedback') }}" role="button">Submit Feedback Now</a></p>
+    {% else %}
+        <p>
+            <a class="btn btn-primary btn-hero" href="{{ url_for('login') }}" role="button" style="margin-right: 10px;">Login</a>
+            <a class="btn btn-default btn-hero btn-outline" href="{{ url_for('register') }}" role="button">Register</a>
+        </p>
+    {% endif %}
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="feature-card">
+            <span class="glyphicon glyphicon-comment feature-icon" aria-hidden="true"></span>
+            <h3 class="feature-title">Share Your Thoughts</h3>
+            <p class="feature-desc">Submit honest feedback about our products. Your detailed input is the key to our growth.</p>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="feature-card">
+            <span class="glyphicon glyphicon-send feature-icon" aria-hidden="true"></span>
+            <h3 class="feature-title">Direct Reporting</h3>
+            <p class="feature-desc">Easily report issues directly to the admin. We ensure your voice reaches the right team.</p>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="feature-card">
+            <span class="glyphicon glyphicon-flash feature-icon" aria-hidden="true"></span>
+            <h3 class="feature-title">Lightning Fast</h3>
+            <p class="feature-desc">Our admin system is optimized for speed. Reported feedbacks are reviewed within seconds!</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
