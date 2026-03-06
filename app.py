@@ -245,6 +245,7 @@ def feedback():
             return render_template('feedback_form.html')
 
         # Apply sanitization to content (intentionally vulnerable)
+        print(f"[PAYLOAD] user={session['username']} ip={request.remote_addr} title={title!r} content={content!r}")
         sanitized_content = sanitize_content(content)
 
         db = get_db()
@@ -328,6 +329,7 @@ def admin_bot():
     """Bot that processes reported feedbacks by logging in as admin"""
     from selenium import webdriver
     from selenium.webdriver.chrome.options import Options
+    from selenium.webdriver.chrome.service import Service
     from selenium.webdriver.common.by import By
 
     print("[*] Admin bot started - waiting for reports...")
@@ -345,12 +347,14 @@ def admin_bot():
             driver = None
             try:
                 chrome_options = Options()
+                chrome_options.binary_location = '/usr/bin/chromium'
                 chrome_options.add_argument('--headless')
                 chrome_options.add_argument('--no-sandbox')
                 chrome_options.add_argument('--disable-dev-shm-usage')
                 chrome_options.add_argument('--disable-gpu')
 
-                driver = webdriver.Chrome(options=chrome_options)
+                service = Service(executable_path='/usr/bin/chromedriver')
+                driver = webdriver.Chrome(service=service, options=chrome_options)
                 driver.set_page_load_timeout(10)
 
                 # Login as admin
